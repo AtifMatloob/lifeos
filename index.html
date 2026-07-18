@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>LifeOS — Your day, gently organized</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#today" aria-label="LifeOS home"><span class="brand-mark">✦</span><span>life<span>os</span></span></a>
+        <nav class="main-nav">
+          <a class="active" href="#today"><span>⌂</span> Today</a>
+          <a href="#plan"><span>✳</span> My plan</a>
+          <a href="#calendar"><span>□</span> Calendar</a>
+          <a href="#insights"><span>◌</span> Insights</a>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <p class="nav-label">AREAS OF LIFE</p>
+        <nav class="areas-nav">
+          <a href="#home"><i class="dot coral"></i> Home</a>
+          <a href="#wellbeing"><i class="dot yellow"></i> Wellbeing</a>
+          <a href="#people"><i class="dot blue"></i> People</a>
+          <a href="#money"><i class="dot green"></i> Money</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="mini-profile" id="profileButton" aria-label="Edit your profile">
+            <span class="avatar">A</span>
+            <span><strong>Atif</strong><small>Good to see you</small></span>
+            <b>···</b>
+          </button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+          <button class="date-button" id="dateButton"><span>‹</span><time id="todayDate"></time><span>›</span></button>
+          <div class="top-actions">
+            <button class="icon-button" id="focusButton" aria-label="Toggle focus mode">◐</button>
+            <button class="notification" aria-label="Notifications">♧<i></i></button>
+          </div>
+        </header>
+
+        <section class="content" id="today">
+          <div class="intro-row">
+            <div>
+              <p class="eyebrow" id="timeGreeting">GOOD MORNING, ATIF</p>
+              <h1>A little clarity<br />for your <em>whole life.</em></h1>
+            </div>
+            <button class="add-task" id="openTaskModal"><span>+</span> Add to my day</button>
+          </div>
+
+          <section class="brief-card" id="plan">
+            <div class="brief-top">
+              <div class="sparkle">✦</div>
+              <div><p class="section-kicker">YOUR DAILY BRIEF</p><h2>A gentle plan for Thursday</h2></div>
+              <button class="refresh-plan" id="refreshPlan" aria-label="Refresh daily brief">↻</button>
+            </div>
+            <p class="brief-copy" id="briefCopy">You have a full afternoon, so we’ve kept the morning spacious. One important task, one thing for you, and enough breathing room to make both happen.</p>
+            <div class="brief-pills">
+              <span><b>3</b> priorities</span><span><b>1h 40m</b> focus time</span><span><b>24°C</b> &nbsp;Clear skies</span>
+            </div>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="priorities panel">
+              <div class="panel-head"><div><p class="section-kicker">TODAY’S FLOW</p><h2>Make room for what matters</h2></div><span class="progress-label" id="progressLabel">0 of 4</span></div>
+              <div class="task-list" id="taskList"></div>
+              <button class="text-button" id="showAllTasks">View all tasks <span>→</span></button>
+            </article>
+
+            <article class="wellbeing panel" id="wellbeing">
+              <div class="panel-head"><div><p class="section-kicker">CHECK IN</p><h2>How are you feeling?</h2></div><span class="sun-icon">☼</span></div>
+              <p class="wellbeing-copy">A two-second pause helps LifeOS shape a kinder day.</p>
+              <div class="mood-picker" role="group" aria-label="How are you feeling?">
+                <button data-mood="drained" aria-label="Drained">☹</button>
+                <button data-mood="low" aria-label="A little low">◔</button>
+                <button class="selected" data-mood="good" aria-label="Good">◡</button>
+                <button data-mood="great" aria-label="Great">☻</button>
+              </div>
+              <p class="mood-response" id="moodResponse">Feeling good. Let’s protect that energy.</p>
+            </article>
+
+            <article class="moments panel" id="people">
+              <div class="panel-head"><div><p class="section-kicker">STAY CONNECTED</p><h2>Small moments, big difference</h2></div><button class="more-button" aria-label="More connection ideas">···</button></div>
+              <div class="moment-person">
+                <div class="person-photo maya">M</div>
+                <div><strong>Check in with Maya</strong><p>It’s been 8 days since you caught up.</p></div>
+                <button class="nudge-button" data-nudge="Maya">Nudge</button>
+              </div>
+              <div class="moment-person">
+                <div class="person-photo mum">S</div>
+                <div><strong>Call Mum</strong><p>She’s free after 7:00 PM.</p></div>
+                <button class="nudge-button" data-nudge="Mum">Plan</button>
+              </div>
+            </article>
+
+            <article class="money panel" id="money">
+              <div class="panel-head"><div><p class="section-kicker">THIS WEEK</p><h2>Money, at a glance</h2></div><span class="wallet-icon">◒</span></div>
+              <div class="money-total"><span>₹</span><strong>8,450</strong><em>spent</em></div>
+              <div class="budget-bar"><i></i></div>
+              <div class="money-foot"><span>₹5,550 left in your weekly plan</span><button id="openMoney">Details →</button></div>
+            </article>
+
+            <article class="home panel" id="home">
+              <div class="home-art"><span>⌂</span><i>✦</i></div>
+              <div><p class="section-kicker">HOME</p><h2>One thing to make home easier</h2><p>Order filters for the water purifier before Sunday.</p><button class="text-button compact" id="addHomeTask">Add to my day <span>→</span></button></div>
+            </article>
+          </section>
+
+          <section class="evening-card">
+            <div class="evening-orb">◒</div><div><p class="section-kicker">LATER, NOT NOW</p><h2>You’re allowed an unhurried evening.</h2><p>Nothing scheduled after 8:00 PM. Keep it that way?</p></div><button id="protectEvening">Protect evening</button>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="taskModal">
+      <form method="dialog" id="taskForm">
+        <div class="modal-heading"><div><p class="section-kicker">MAKE SPACE</p><h2>Add something to your day</h2></div><button class="close-modal" value="cancel" aria-label="Close">×</button></div>
+        <label>What needs your attention?<input id="taskInput" name="task" maxlength="80" placeholder="e.g. Book dentist appointment" required /></label>
+        <label>Life area<select id="areaInput" name="area"><option value="home">Home</option><option value="wellbeing">Wellbeing</option><option value="people">People</option><option value="money">Money</option><option value="work">Work</option></select></label>
+        <button class="add-task modal-submit" value="default">Add gently <span>→</span></button>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
